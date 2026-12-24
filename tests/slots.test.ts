@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crewFree, isOpen, nextDays } from '../lib/slots.ts';
+import { emptyDb } from '../lib/sample.ts';
+import { cents, clock, isDate, money } from '../lib/time.ts';
+import type { Db } from '../lib/types.ts';
+const D = '2027-01-07'; // a Thursday
+const job = (o = {}) => ({ id: 'j', homeId: 'h', service: 'electrical' as const, title: '', date: D, start: 8, end: 10, crewId: 'priya', status: 'scheduled' as const, price: 0, notes: '', ...o });
+const ask = (o = {}) => ({ id: 'r', name: '', phone: '', email: '', address: '', zip: '', service: 'electrical' as const, note: '', date: D, window: 'early', status: 'new' as const, at: '', ...o });
+const db = (o: Partial<Db>): Db => ({ ...emptyDb(), ...o });
+test('an empty day is open', () => assert.equal(isOpen(emptyDb(), 'electrical', D, 'early', D), true));
+test('a busy crew closes the window', () => assert.equal(isOpen(db({ jobs: [job()] }), 'electrical', D, 'early', D), false));
+test('a job that ends when the window starts does not', () => assert.equal(isOpen(db({ jobs: [job()] }), 'electrical', D, 'morning', D), true));
+test('a waiting request holds its time', () => assert.equal(isOpen(db({ requests: [ask()] }), 'electrical', D, 'early', D), false));
+test('a declined request lets it go', () => assert.equal(isOpen(db({ requests: [ask({ status: 'declined' })] }), 'electrical', D, 'early', D), true));
+test('two people can do plumbing, so one job leaves room', () => { const one = [job({ crewId: 'devon', service: 'plumbing' })]; assert.equal(isOpen(db({ jobs: one }), 'plumbing', D, 'early', D), true); assert.equal(isOpen(db({ jobs: [...one, job({ id: 'k', crewId: 'marcus', service: 'air' })] }), 'plumbing', D, 'early', D), false); });
+test('closed days and past days are never open', () => { assert.equal(isOpen(emptyDb(), 'yard', '2027-01-10', 'early', D), false); assert.equal(isOpen(emptyDb(), 'yard', '2027-01-06', 'early', D), false); });
+test('six working days, starting tomorrow', () => { const d = nextDays(emptyDb(), 'roof', D); assert.equal(d.length, 6); assert.equal(d[0].date, '2027-01-08'); assert.ok(!d.some((x) => x.date === '2027-01-10')); });
+test('a job does not clash with itself when it moves', () => assert.equal(crewFree(db({ jobs: [job()] }), 'priya', D, 9, 11, 'j'), true));
+test('days off are closed', () => assert.equal(isOpen(emptyDb(), 'yard', '2027-01-01', 'early', '2026-12-30'), false));
+test('prices and dates', () => { assert.equal(cents('$1,250.50'), 125050); assert.equal(cents('-5'), null); assert.equal(cents('abc'), null); assert.equal(money(125050), '$1,250.50'); assert.equal(money(12000), '$120'); assert.equal(isDate('2027-02-30'), false); assert.equal(clock(13.5), '1:30'); });

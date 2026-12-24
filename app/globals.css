@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@theme inline {
+  --color-night: var(--night); --color-dusk: var(--dusk); --color-glow: var(--glow); --color-active: var(--active); --color-paper: var(--paper);
+  --color-soft: #465c70; --color-line: #c3cdd6; --color-mist: #dbe5ee; --color-warn: #a8320f;
+  --font-sans: 'Instrument Sans Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --radius-ctl: 8px; --radius-box: 16px;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--night); background: #fff; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+  button, select, summary, label { cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.5; }
+  :focus-visible { outline: 2px solid var(--focus, #a8480f); outline-offset: 3px; }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: var(--radius-ctl); font-weight: 600; text-align: center; transition: background-color 150ms, border-color 150ms, opacity 150ms; }
+  .btn-glow { background: var(--glow); color: var(--night); } .btn-glow:hover { background: color-mix(in srgb, var(--glow) 82%, white); }
+  .btn-night { background: var(--night); color: #fff; } .btn-night:hover { background: var(--dusk); }
+  .btn-line { border: 1px solid #8fa0ae; background: #fff; color: var(--night); } .btn-line:hover { border-color: var(--night); }
+  .field { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #8fa0ae; border-radius: var(--radius-ctl); background: #fff; color: var(--night); font-size: 16px; }
+  textarea.field { min-height: 96px; }
+  .lab { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+  .dark { --focus: var(--glow); }
+  .link { text-decoration: underline; text-underline-offset: 3px; } .link:hover { color: #a8480f; } .dark .link:hover { color: var(--glow); }
+}
+.house * { transition: fill 300ms, stroke 300ms; }
+@keyframes flow { to { stroke-dashoffset: -48; } }
+.run { stroke-dasharray: 16 8; animation: flow 1.8s linear infinite; }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+.settle { animation: settle 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .run, .settle { animation: none; } .house *, .btn { transition: none; } }

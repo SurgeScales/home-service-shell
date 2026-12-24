@@ -1,0 +1,37 @@
+# How this project works
+
+- Next.js App Router, TypeScript, Tailwind 4. No component library.
+- `shell.config.ts` is the only place for business facts. Never hard-code a name, price, phone or color in a component.
+- `components/house.tsx` is the house. The five parts are fixed: roof, air, plumbing, electrical, yard. Labels can change, keys can't.
+- `lib/slots.ts` decides what's open. `lib/store.ts` is the only file that touches data. Change data through `change()`, which locks it.
+- Office pages call `requireOffice()` before they load anything. Office actions go through `save()`, which checks it too. Keep both.
+- Prices are cents. Dates are `YYYY-MM-DD` in the business's time zone. Hours are numbers, so 13.5 is 1:30.
+
+## Design rules
+
+- Headlines are one solid color and answer the screen's main question ("You're owed $519.").
+- No status pills, no rows of boxed stats, no card inside a card, no italics, no uppercase labels.
+- The active color is only for the picked part of the house. The glow color is for the main button and the price.
+- Buttons say what happens. Never invent reviews, licenses, guarantees or numbers.
+
+## Before you say it's done
+
+Run `npm run typecheck`, `npm test` and `npm run build`. Then look at it at 390 and 1440 wide.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
