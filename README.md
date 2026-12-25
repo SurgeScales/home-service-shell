@@ -34,6 +34,7 @@ Using Claude? Open the folder in Claude Code and say what the business is. `AGEN
 - **Booking:** real open times based on who's working and what they're trained for. Two people can't take the same slot
 - **Day board:** every crew member's day in the colors of the job, what's running now and who's free
 - **Requests:** bookings from the website, waiting for you to assign someone
+- **Reply drafts:** press a button and get a first reply to a request, plus a line on what's urgent or missing. You edit it, copy it or open it in your texts or email. It works from a template, or from Claude if you add a key
 - **Homes:** each customer's house, how old things are, and every past visit
 - **Quotes and money:** a yes on a quote becomes a job, and finishing a job makes the invoice
 
@@ -45,9 +46,15 @@ Using Claude? Open the folder in Claude Code and say what the business is. `AGEN
 
 The office stays locked on a live site until both of those are set.
 
+**Optional: smarter reply drafts.** Add a Claude API key from [platform.claude.com](https://platform.claude.com) as `ANTHROPIC_API_KEY`. Claude charges you for each AI draft, so there's a daily limit in `shell.config.ts` (`drafts.perDay`, 50 to start). After that, drafts come from the template until the next day. `DRAFT_MODEL` picks a different Claude model.
+
+**What the AI sees:** the customer's first name, the service, the day and time window they asked for, and their note. The address, phone and email they fill in are not sent. Phone numbers and emails typed into the note are taken out first, but anything else in the note goes as written. Say so in your privacy policy if you turn this on.
+
+An AI draft with a link, a price that isn't your starting price, a phone number that isn't yours or theirs, or a promise that the visit is confirmed gets thrown out, and you get the template with the reason. Still read every draft. Checks like these don't catch everything.
+
 ## What it doesn't do
 
-- It doesn't send texts or emails. New bookings show up in the office, so check it or connect your own alerts
+- It doesn't send texts or emails. Reply drafts wait for you to send them yourself, and your edits aren't saved in the office. New bookings show up in the office, so check it or connect your own alerts
 - It doesn't take cards. You mark invoices paid yourself
 - The whole office shares one password
 - There's no spam limit on the booking form beyond a hidden trap field. Add one before you run ads to it

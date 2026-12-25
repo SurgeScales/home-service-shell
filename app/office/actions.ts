@@ -5,8 +5,10 @@ import { shell, type PartKey } from '@/shell.config';
 import { requireOffice, signIn, signOut } from '@/lib/auth';
 import { change, newId } from '@/lib/store';
 import { crewFree } from '@/lib/slots';
+import { ask, AiError, hasKey } from '@/lib/ai';
+import { buildPrompt, fromAi, spend, template } from '@/lib/draft';
 import { cents, isDate, today } from '@/lib/time';
-import type { Db } from '@/lib/types';
+import type { Db, Request } from '@/lib/types';
 
 export type State = { error?: string; ok?: string };
 const text = (f: FormData, k: string, max = 200) => String(f.get(k) ?? '').trim().slice(0, max);
@@ -44,6 +46,39 @@ export async function takeRequest(_: State, f: FormData): Promise<State> {
 }
 export async function declineRequest(_: State, f: FormData): Promise<State> {
   return save((db) => { const r = db.requests.find((x) => x.id === text(f, 'id') && x.status === 'new'); if (!r) return 'This request was already handled.'; r.status = 'declined'; }, 'Declined. The time is open again.');
+}
+
+/** Writes a first reply for the owner to read. It never sends it. */
+export async function draftReply(_: State, f: FormData): Promise<State> {
+  await requireOffice();
+  const id = text(f, 'id'), seen = text(f, 'seen'), at = new Date().toISOString();
+  const fallback = (r: Request, from: string) => { r.draft = { ...template(r), from, at }; delete r.drafting; };
+  // Step one holds the request, so a double click or a second screen can't pay for the same draft twice.
+  const held: { r?: Request } = {};
+  const first = await save((db) => {
+    const x = db.requests.find((q) => q.id === id && q.status === 'new'); if (!x) return 'This request was already handled.';
+    if ((x.draft?.at ?? '') !== seen) return 'This one already has a new draft. Here it is.';
+    if (x.drafting && Date.now() - x.drafting < 30_000) return 'A draft is already being written. Give it a few seconds.';
+    if (!hasKey()) return fallback(x, 'Written from a template. Add an AI key for a smarter draft.');
+    if (!spend(db)) return fallback(x, `You've used all ${shell.drafts.perDay} AI drafts for today, so this one is from a template.`);
+    x.drafting = Date.now(); held.r = structuredClone(x);
+  }, '');
+  if (!held.r) return first;
+  // Step two asks the AI with nothing locked, so bookings keep coming in while it writes.
+  const asked = held.r;
+  let made: ReturnType<typeof fromAi>, why = '';
+  try { made = fromAi(await ask(buildPrompt(asked)), asked); if ('why' in made) why = `The AI's draft ${made.why}, so this one is from a template.`; }
+  catch (e) {
+    const slow = e instanceof Error && e.name === 'TimeoutError', reason = slow ? 'timed out' : e instanceof AiError ? e.message : e instanceof Error ? e.name : 'unknown';
+    console.error(`Reply draft failed: ${reason}`); // never the error itself, it could hold what the customer wrote
+    why = `${slow ? 'The AI took too long' : /40[13]/.test(reason) ? "Your AI key didn't work" : "The AI didn't answer"}, so this one is from a template.`;
+    made = { why };
+  }
+  return save((db) => {
+    const x = db.requests.find((q) => q.id === id && q.status === 'new'); if (!x) return 'This request was already handled.';
+    if ('why' in made) return fallback(x, why);
+    x.draft = { ...made, from: 'Written by AI. Read it before you send it.', at }; delete x.drafting;
+  }, '');
 }
 
 export async function saveJob(_: State, f: FormData): Promise<State> {

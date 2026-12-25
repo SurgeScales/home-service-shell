@@ -55,6 +55,9 @@ export const shell = {
     { key: 'yard', label: 'Yard', from: 5500, detail: 'Mowing, cleanup and planting, one time or every week.', covers: ['Mowing', 'Cleanup', 'Planting'], color: '#c9b8ff', ink: '#14110a' },
   ] satisfies Service[] as Service[],
 
+  /** The office can draft a first reply to each request. This is the most AI drafts per day, so the bill can't run away. */
+  drafts: { perDay: 50 },
+
   /** Who does the work, and which services each person can take. */
   crew: [
     { id: 'devon', name: 'Devon', does: ['plumbing'] },
