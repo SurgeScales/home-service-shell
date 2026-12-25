@@ -84,10 +84,10 @@ export function problem(raw: string, r: Request): string | null {
   const price = from === undefined ? '' : money(from).replace(/[$.]/g, '\\$&');
   const rest = price ? s.replace(new RegExp(`${price}(\\.00)?(?![\\d,]|\\.\\d|\\s*(k|m|hundred|thousand|million)\\b|\\s*(to|or|and|-)\\s*\\$?\\d)`, 'gi'), ' ') : s;
   if (/\p{Sc}|\b(dollars?|bucks|usd|cents)\b|\d\s*(%|percent)/iu.test(rest) || /\b(costs?|prices?|priced|pay|charges?|fees?|rate|total)\b[^.,!?\d]{0,20}\d/i.test(rest)) return "had a price that isn't your starting price";
-  if (/\b(for free|free of charge|no (charge|cost)|discount\w*|refund\w*|free (visit|repair|estimate|quote|inspection|service|work))\b/i.test(rest)) return 'offered free or cheaper work';
+  if (/\b(for free|free of charge|no (charge|cost)|discount\w*|refund\w*|on the house|free (visit|repair|estimate|quote|inspection|service|work))\b/i.test(rest)) return 'offered free or cheaper work';
 
   // "Once it's booked" is fine. "You're booked" is a promise.
-  const promise = /\b(confirmed|booked|scheduled|all set|locked in|see you|be there|on (the|our|their) way|(we|someone|crew|tech\w*)('ll| will|'re| are| is) (be )?(com(e|ing)|arriv\w+|stop(ping)? by|head\w*))\b/i;
+  const promise = /\b(confirmed|booked|scheduled|all set|locked in|see you|be there|on (the|our|their) way|(we|someone|crew|tech\w*)('ll| will| can|'re| are| is) (be )?(com(e|ing)|arriv\w+|stop(ping)? by|head\w*))\b/i;
   for (const line of s.split(/[.!?\n]+/)) {
     const at = line.search(promise);
     if (at >= 0 && !/\b(not|until|once|before|when|if|after)\b|n't\b/i.test(line.slice(0, at))) return 'made the visit sound confirmed';
