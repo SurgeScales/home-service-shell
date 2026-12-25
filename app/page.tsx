@@ -18,10 +18,10 @@ export default async function Page() {
       <main>
         <Stage openings={openings} />
 
-        <section id="services" className="px-[18px] py-20 md:px-8 lg:py-32">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5 lg:mb-16"><h2 className="wide max-w-[9em] text-[52px] leading-[0.88] md:text-[88px] lg:text-[120px]">One crew. Whole house.</h2><p className="max-w-[25em] text-lg font-medium leading-snug">These are starting prices. You get the full price in writing before we pick up a tool.</p></div>
+        <section id="services" className="pt-20 lg:pt-32">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5 px-[18px] md:px-8 lg:mb-16"><h2 className="wide max-w-[9em] text-[52px] leading-[0.88] md:text-[88px] lg:text-[120px]">One crew. Whole house.</h2><p className="max-w-[25em] text-lg font-medium leading-snug">These are starting prices. You get the full price in writing before we pick up a tool.</p></div>
           <ul>{shell.services.map((s) => (
-            <li key={s.key} className="border-t-[3px] border-ink last:border-b-[3px]"><Link href={`/book?service=${s.key}`} style={tone(s.key)} className="svc grid grid-cols-[64px_1fr_auto] items-center gap-x-4 py-4 md:grid-cols-[110px_minmax(0,5fr)_minmax(0,4fr)_auto] md:gap-x-8 md:py-5"><Thing of={s.key} small className="size-16 object-contain md:size-[104px]" /><span className="text-[26px] font-[800] leading-none tracking-[-0.045em] md:text-[52px]">{s.label}</span><span className="text-[15px] font-medium leading-snug max-md:order-4 max-md:col-span-2 max-md:col-start-2 max-md:mt-1 md:text-lg">{s.covers.map((x, i) => (i ? x.toLowerCase() : x)).join(', ')}</span><span className="wide text-[30px] md:text-[60px]"><span className="sr-only">from </span>{money(s.from)}</span></Link></li>
+            <li key={s.key}><Link href={`/book?service=${s.key}`} style={tone(s.key)} className="svc grid grid-cols-[64px_1fr_auto] items-center gap-x-4 px-[18px] py-6 md:grid-cols-[150px_minmax(0,5fr)_minmax(0,4fr)_minmax(0,2.4fr)] md:gap-x-8 md:px-8 md:py-5"><Thing of={s.key} small className="size-16 object-contain md:size-[150px]" /><span className="text-[26px] font-[800] leading-none tracking-[-0.045em] md:text-[52px]">{s.label}</span><span className="text-[15px] font-medium leading-snug max-md:order-4 max-md:col-span-2 max-md:col-start-2 max-md:mt-1 md:text-lg">{s.covers.map((x, i) => (i ? x.toLowerCase() : x)).join(', ')}</span><span className="wide text-right text-[30px] md:text-[min(5.6vw,84px)]"><span className="sr-only">from </span>{money(s.from)}</span></Link></li>
           ))}</ul>
         </section>
 
@@ -33,9 +33,9 @@ export default async function Page() {
         </section>
 
         <div className="grid grid-cols-1 gap-x-20 gap-y-20 px-[18px] py-20 md:px-8 lg:grid-cols-2 lg:py-32">
-          <section id="area" className="flex flex-col items-start gap-6"><h2 className="wide text-[52px] leading-[0.88] md:text-[80px]">{shell.city} and nearby.</h2>{shell.zips.length > 0 && <p className="max-w-[24em] text-lg font-medium leading-snug">We come to {shell.zips.join(', ')}. Not sure about your street? Call and ask.</p>}<a className="btn btn-ink" href={`tel:${shell.phone}`}>Call {shell.phone}</a></section>
+          <section id="area" className="flex flex-col items-start gap-6"><h2 className="wide text-[52px] leading-[0.96] md:text-[80px]">{shell.city} and nearby.</h2>{shell.zips.length > 0 && <p className="max-w-[24em] text-lg font-medium leading-snug">We come to {shell.zips.join(', ')}. Not sure about your street? Call and ask.</p>}<a className="btn btn-ink" href={`tel:${shell.phone}`}>Call {shell.phone}</a></section>
           <section id="questions"><h2 className="mb-6 text-4xl md:text-5xl">Before you book</h2>
-            {shell.questions.map((x) => <details key={x.q} name="faq" className="border-t-[3px] border-ink last:border-b-[3px]"><summary className="py-5 text-xl font-bold tracking-[-0.02em]">{x.q}</summary><p className="max-w-[56ch] pb-6 text-lg leading-snug">{x.a}</p></details>)}</section>
+            {shell.questions.map((x) => <details key={x.q} name="faq" className="border-t-[3px] border-ink last:border-b-[3px]"><summary className="faq flex items-center justify-between gap-6 py-5 text-xl font-bold tracking-[-0.02em]">{x.q}</summary><p className="max-w-[56ch] pb-6 text-lg leading-snug">{x.a}</p></details>)}</section>
         </div>
       </main>
       <SiteFooter />
