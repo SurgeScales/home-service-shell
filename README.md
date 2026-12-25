@@ -2,7 +2,7 @@
 
 A free website and light CRM for plumbers, electricians, HVAC, roofers, yard crews and handymen.
 
-Visitors tap what's broken on a cutaway house. They see where the price starts and the next open time, then book it. The office keeps that same house on file for every customer.
+The first screen asks one thing: what broke? Pick it, and the whole page changes color and shows the starting price and the next open time. The office keeps a file on every customer's home.
 
 ![The website](docs/site.png)
 ![The day board](docs/office.png)
@@ -20,7 +20,9 @@ The website is at `localhost:3000` and the CRM is at `localhost:3000/office`. It
 
 ## Make it yours
 
-Everything is in **`shell.config.ts`**: name, phone, colors, services, prices, crew, hours, days off and ZIP codes. Remove a service and that part of the house stops being tappable.
+Everything is in **`shell.config.ts`**: name, phone, services and their colors, prices, crew, hours, days off and ZIP codes. Remove a service and it leaves the site and the booking form.
+
+The five 3D objects are in `public/objects`. To use your own, save a square image with a clear background over the one you want to replace, 1000px wide, plus a 200px `-small` one. You can use the ones here in any site you build with the shell.
 
 Set `sample: false` when it's a real business, then run `npm run reset`. If you already connected a database, use a new empty one, or the sample customers will still be in it.
 
@@ -28,9 +30,9 @@ Using Claude? Open the folder in Claude Code and say what the business is. `AGEN
 
 ## What's in it
 
-- **Website:** the tap-to-price house, services, service area and questions
+- **Website:** the "what broke?" screen, prices, the home file, service area and questions
 - **Booking:** real open times based on who's working and what they're trained for. Two people can't take the same slot
-- **Day board:** every crew member's day, what's running now and who's free
+- **Day board:** every crew member's day in the colors of the job, what's running now and who's free
 - **Requests:** bookings from the website, waiting for you to assign someone
 - **Homes:** each customer's house, how old things are, and every past visit
 - **Quotes and money:** a yes on a quote becomes a job, and finishing a job makes the invoice

@@ -2,7 +2,8 @@
 
 - Next.js App Router, TypeScript, Tailwind 4. No component library.
 - `shell.config.ts` is the only place for business facts. Never hard-code a name, price, phone or color in a component.
-- `components/house.tsx` is the house. The five parts are fixed: roof, air, plumbing, electrical, yard. Labels can change, keys can't.
+- The five service keys are fixed: roof, air, plumbing, electrical, yard. Each one has an object in `public/objects` with the same name. Labels can change, keys can't.
+- `components/stage.tsx` is the first screen. `components/object.tsx` has `Thing` (the object) and `tone()` (sets the service color as `--c` and the text on it as `--i`).
 - `lib/slots.ts` decides what's open. `lib/store.ts` is the only file that touches data. Change data through `change()`, which locks it.
 - Office pages call `requireOffice()` before they load anything. Office actions go through `save()`, which checks it too. Keep both.
 - Prices are cents. Dates are `YYYY-MM-DD` in the business's time zone. Hours are numbers, so 13.5 is 1:30.
@@ -11,7 +12,9 @@
 
 - Headlines are one solid color and answer the screen's main question ("You're owed $519.").
 - No status pills, no rows of boxed stats, no card inside a card, no italics, no uppercase labels.
-- The active color is only for the picked part of the house. The glow color is for the main button and the price.
+- Color means a service. Yellow is plumbing, blue is electrical, and so on, on the site and in the office. Don't use those colors as decoration.
+- One typeface, Archivo. Big headlines use the `wide` class.
+- Text on a service color uses that service's `ink`. Check it's easy to read when you change either one.
 - Buttons say what happens. Never invent reviews, licenses, guarantees or numbers.
 
 ## Before you say it's done

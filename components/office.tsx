@@ -11,8 +11,8 @@ export async function Office({ title, sub, action, children }: { title: string; 
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[216px_minmax(0,1fr)]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3">Skip to the page</a>
-      <div className="dark flex flex-col gap-3 bg-night px-4 py-4 text-white lg:gap-6 lg:py-6">
-        <Link href="/office" className="px-3 font-display text-xl font-bold tracking-[-0.03em]">{shell.name}</Link>
+      <div className="dark flex flex-col gap-3 bg-ink px-4 py-4 text-white lg:gap-6 lg:py-6">
+        <Link href="/office" className="px-3 text-xl font-bold tracking-[-0.03em]">{shell.name}</Link>
         <OfficeNav waiting={db.requests.filter((r) => r.status === 'new').length} />
         <div className="mt-auto hidden flex-col gap-3 px-3 text-sm leading-relaxed text-mist lg:flex">
           {shell.sample && <p>Sample customers. Turn them off in shell.config.ts.</p>}

@@ -1,6 +1,6 @@
 {
   "name": "home-service-shell",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,8 +15,7 @@
     "reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true})\" --input-type=commonjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.2.5",
-    "@fontsource-variable/instrument-sans": "^5.2.5",
+    "@fontsource-variable/archivo": "^5.3.1",
     "next": "16.5.3",
     "postgres": "^3.4.7",
     "react": "19.2.6",
